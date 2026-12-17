@@ -9,6 +9,22 @@ Site estático em um único `index.html` (artes e vídeos embutidos).
 2. Framework preset: **Other**. Sem build command, sem output directory (raiz).
 3. Domínio: em **Settings → Domains**, adicionar `kaerugarage.com.br` e seguir os registros DNS que a Vercel mostrar no Registro.br.
 
+## Cache dos assets — REGRA OBRIGATÓRIA
+
+O `vercel.json` serve tudo em `/assets/*` com
+`Cache-Control: public, max-age=31536000, immutable`. Ou seja: **depois de
+publicado, o conteúdo de uma URL de asset NUNCA muda para quem já visitou o
+site** — o navegador guarda a primeira versão por 1 ano e nem pergunta ao
+servidor se há algo novo.
+
+**Ao alterar qualquer arquivo de `assets/`, RENOMEIE o arquivo** (ex.:
+`camadas.css` → `camadas-v2.css`, depois `-v3`, `-v4`…) e atualize as
+referências nas páginas. Nunca publique conteúdo novo sob uma URL que já
+foi publicada. Foi assim que, em 17/12/2026, quatro correções do componente
+de camadas não chegavam ao iPhone do dono: o aparelho servia a primeira
+versão cacheada de `camadas.css`/`camadas.js`. Arquivos renomeados nessa
+correção: `camadas-v2.css`, `camadas-v2.js`, `servicos-v2.css`.
+
 ## Leads
 O formulário “Próximos passos” já monta a mensagem e abre no WhatsApp da Kaeru.
 Para também receber por e-mail/planilha, ligar um serviço de formulário
