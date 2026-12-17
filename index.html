@@ -1133,9 +1133,20 @@ function Film(opts){
   var raf = 0, clockStart = null, elapsedBase = 0, duration = 0;
   var decoder = null, demux = null, feedIdx = 0, frameQueue = [], lastDrawn = -1, prevT = 0;
   var stripImg = null;
+  var lastFrameAt = 0, codecDead = false;
   function state(s){ if(opts.onState) opts.onState(s); }
   function setPlaying(p){ playing = p; state(p ? "playing" : "paused"); }
   function elapsed(now){ return elapsedBase + (clockStart==null ? 0 : (now-clockStart)/1000); }
+  function codecFail(){
+    if(codecDead) return;
+    codecDead = true;
+    cancelAnimationFrame(raf); raf = 0;
+    frameQueue.forEach(function(f){ try{ f.frame.close(); }catch(e){} });
+    frameQueue = [];
+    if(decoder){ try{ decoder.close(); }catch(e){} decoder = null; }
+    if(strip && canvas) startStrip();
+    else { mode = "tap"; state("tap"); }
+  }
 
   function tryVideo(){
     mode = "video";
@@ -1164,38 +1175,46 @@ function Film(opts){
       duration = demux.duration;
       canvas.width = demux.width; canvas.height = demux.height;
       decoder = new VideoDecoder({
-        output: function(frame){ frameQueue.push({frame:frame, pts:frame.timestamp/1e6}); },
-        error: function(){ if(strip) startStrip(); else { mode="tap"; state("tap"); } }
+        output: function(frame){ lastFrameAt = performance.now(); frameQueue.push({frame:frame, pts:frame.timestamp/1e6}); },
+        error: function(){ codecFail(); }
       });
       decoder.configure({codec:demux.codec, description:demux.description,
         codedWidth:demux.width, codedHeight:demux.height,
         hardwareAcceleration:"prefer-hardware", optimizeForLatency:true});
+      lastFrameAt = performance.now();
       feedIdx = 0;
       if(visible) resume();
     }).catch(function(){ if(strip) startStrip(); else { mode="tap"; state("tap"); } });
   }
   function feed(t){
-    while(feedIdx < demux.samples.length && decoder.decodeQueueSize < 6 && frameQueue.length < 12){
-      var s = demux.samples[feedIdx];
-      if(s.pts > t + .6 && feedIdx > 0) break;
-      decoder.decode(new EncodedVideoChunk({
-        type: s.key ? "key" : "delta",
-        timestamp: Math.round(s.pts*1e6),
-        duration: Math.round(s.dur*1e6),
-        data: demux.data.subarray(s.off, s.off+s.size)
-      }));
-      feedIdx++;
-    }
+    try{
+      while(feedIdx < demux.samples.length && decoder.decodeQueueSize < 6 && frameQueue.length < 12){
+        var s = demux.samples[feedIdx];
+        if(s.pts > t + .6 && feedIdx > 0) break;
+        decoder.decode(new EncodedVideoChunk({
+          type: s.key ? "key" : "delta",
+          timestamp: Math.round(s.pts*1e6),
+          duration: Math.round(s.dur*1e6),
+          data: demux.data.subarray(s.off, s.off+s.size)
+        }));
+        feedIdx++;
+      }
+    }catch(e){ codecFail(); }
   }
   function codecTick(now){
     if(!visible || clockStart==null){ raf = 0; return; }
+    raf = requestAnimationFrame(codecTick);
+    if(codecDead){ cancelAnimationFrame(raf); raf = 0; return; }
+    try{
     var t = elapsed(now) % duration;
+    if(now - lastFrameAt > 1800){ codecFail(); return; }
     if(t < prevT && feedIdx >= demux.samples.length){
       frameQueue.forEach(function(f){ f.frame.close(); });
       frameQueue = [];
       try{ decoder.reset(); decoder.configure({codec:demux.codec, description:demux.description,
         codedWidth:demux.width, codedHeight:demux.height,
-        hardwareAcceleration:"prefer-hardware", optimizeForLatency:true}); }catch(e){}
+        hardwareAcceleration:"prefer-hardware", optimizeForLatency:true}); }
+      catch(e){ codecFail(); return; }
       feedIdx = 0; lastDrawn = -1;
     }
     prevT = t;
@@ -1206,7 +1225,7 @@ function Film(opts){
       ctx.drawImage(frameQueue[0].frame, 0, 0, canvas.width, canvas.height);
       if(!canvas.classList.contains("is-on")){ canvas.classList.add("is-on"); setPlaying(true); }
     }
-    raf = requestAnimationFrame(codecTick);
+    }catch(e){ codecFail(); }
   }
   function startStrip(){
     mode = "strip";
