@@ -58,25 +58,27 @@
     </div>
     <div class="blk">
       <h2>Níveis</h2>
-      <table class="niveis">
-        <tr><th>Mamori Entrada</th><th>Mamori Pro</th><th>Mamori Infinite</th></tr>
-        <tr>
-          <td>Polimento Brilho + coating cerâmico em spray, na pintura.</td>
-          <td>Polimento Brilho + coating cerâmico na pintura, <b>com vidros e plásticos externos</b>.</td>
-          <td>Coating de topo com camada extra na pintura, <b>com vidros e plásticos externos</b>.</td>
-        </tr>
-        <tr>
-          <td>Cobre <b>só a pintura</b>.</td>
-          <td>Cobre pintura, vidros e plásticos externos, sem acréscimo de preço.</td>
-          <td>Cobre pintura, vidros e plásticos externos, sem acréscimo de preço.</td>
-        </tr>
-        <tr>
-          <td>Duração: até 12 meses ou 12.000 km.</td>
-          <td>Duração: até 36 meses na pintura.</td>
-          <td>Duração: garantia do fabricante (Gyeon).</td>
-        </tr>
-      </table>
-      <p style="margin-top:12px">Adicional para qualquer nível: rodas + interior, sob orçamento.</p>
+      <div class="niveis-grid">
+        <article class="nivel">
+          <h3>Mamori Entrada</h3>
+          <p class="nivel-desc">Polimento Brilho + coating cerâmico em spray, na pintura.</p>
+          <p class="nivel-row"><b>Cobre</b> Só a pintura.</p>
+          <p class="nivel-row"><b>Duração</b> Até 12 meses ou 12.000 km.</p>
+        </article>
+        <article class="nivel">
+          <h3>Mamori Pro</h3>
+          <p class="nivel-desc">Polimento Brilho + coating cerâmico na pintura, <b>com vidros e plásticos externos</b>.</p>
+          <p class="nivel-row"><b>Cobre</b> Pintura, vidros e plásticos externos, sem acréscimo de preço.</p>
+          <p class="nivel-row"><b>Duração</b> Até 36 meses na pintura.</p>
+        </article>
+        <article class="nivel">
+          <h3>Mamori Infinite</h3>
+          <p class="nivel-desc">Coating de topo com camada extra na pintura, <b>com vidros e plásticos externos</b>.</p>
+          <p class="nivel-row"><b>Cobre</b> Pintura, vidros e plásticos externos, sem acréscimo de preço.</p>
+          <p class="nivel-row"><b>Duração</b> Garantia do fabricante (Gyeon).</p>
+        </article>
+      </div>
+      <p class="niveis-nota">Adicional para qualquer nível: rodas + interior, sob orçamento.</p>
     </div>
     <div class="blk">
       <h2>O limite dela</h2>
@@ -98,46 +100,38 @@
       <div>
         <div class="layers-stage" id="layersStage" data-camada aria-hidden="true">
           <span class="layers-axis top">↑ Fora · pedra, sol, chuva</span>
-          <div class="layers-stack">
-            <div class="layer-plane sel" data-layer="0"><span class="lp-label"><b>01 · PPF</b><small>Barreira física</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane" data-layer="1"><span class="lp-label"><b>02 · Vitrificação</b><small>Vitrificação</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane" data-layer="2"><span class="lp-label"><b>03 · Verniz</b><small>Verniz de fábrica</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane" data-layer="3"><span class="lp-label"><b>04 · Pintura</b><small>A cor protegida</small></span><span class="lp-edge"></span></div>
+          <div class="layers-stack" data-count="3">
+            
+            <div class="layer-plane sel" data-layer="1"><span class="lp-label"><b>01 · Vitrificação</b><small>Escudo químico e brilho</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane" data-layer="2"><span class="lp-label"><b>02 · Verniz</b><small>Verniz de fábrica</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane" data-layer="3"><span class="lp-label"><b>03 · Pintura</b><small>A cor protegida</small></span><span class="lp-edge"></span></div>
           </div>
           <span class="layers-axis bottom">↓ Dentro · carroceria</span>
         </div>
-        <p class="layers-note" data-camada><strong>PPF e vitrificação não são rivais:</strong> a vitrificação pode ir sobre o PPF, somando proteção contra impacto com brilho e lavagem fácil. Na avaliação, a gente indica a combinação para o seu uso.</p>
+        <p class="layers-note" data-camada><strong>A vitrificação é a camada de cima:</strong> aplicada sobre o verniz preparado, ela soma brilho, repelência e proteção química ao conjunto.</p>
       </div>
       <div data-camada style="--i:1">
         <div class="layer-selectors" data-stagger role="group" aria-label="Selecionar camada">
-          <button type="button" class="layer-btn" data-layer-btn="0" style="--i:0" aria-pressed="true" aria-controls="layer-panel-0"><span class="ln">01</span><span class="lname">PPF</span><span class="lrole">Barreira física</span></button>
-          <button type="button" class="layer-btn" data-layer-btn="1" style="--i:1" aria-pressed="false" aria-controls="layer-panel-1"><span class="ln">02</span><span class="lname">Vitrificação</span><span class="lrole">Brilho e química</span></button>
-          <button type="button" class="layer-btn" data-layer-btn="2" style="--i:2" aria-pressed="false" aria-controls="layer-panel-2"><span class="ln">03</span><span class="lname">Verniz</span><span class="lrole">Verniz de fábrica</span></button>
-          <button type="button" class="layer-btn" data-layer-btn="3" style="--i:3" aria-pressed="false" aria-controls="layer-panel-3"><span class="ln">04</span><span class="lname">Pintura</span><span class="lrole">A cor protegida</span></button>
+          
+          <button type="button" class="layer-btn" data-layer-btn="0" style="--i:0" aria-pressed="true" aria-controls="layer-panel-0"><span class="ln">01</span><span class="lname">Vitrificação</span><span class="lrole">Brilho e química</span></button>
+          <button type="button" class="layer-btn" data-layer-btn="1" style="--i:1" aria-pressed="false" aria-controls="layer-panel-1"><span class="ln">02</span><span class="lname">Verniz</span><span class="lrole">Verniz de fábrica</span></button>
+          <button type="button" class="layer-btn" data-layer-btn="2" style="--i:2" aria-pressed="false" aria-controls="layer-panel-2"><span class="ln">03</span><span class="lname">Pintura</span><span class="lrole">A cor protegida</span></button>
         </div>
 
-        <article class="layer-panel on" id="layer-panel-0">
-          <p class="tag">Camada 01 · Barreira física</p>
-          <h3>PPF — película de proteção</h3>
-          <p>Filme transparente de poliuretano aplicado sobre a pintura. É a única camada aqui feita para <strong>receber impacto</strong>: a pedra bate nela, não no verniz.</p>
-          <p class="chips-label">Protege contra</p>
-          <ul class="layer-chips"><li>Pedra de estrada</li><li>Risco leve</li><li>Marcas de uso</li><li>Desgaste do dia a dia</li></ul>
-          <div class="layer-limit"><b>O limite dela</b><p>Não é escudo absoluto: um impacto forte pode marcar a película. E esse é justamente o trabalho dela — sacrificar-se no lugar da pintura.</p></div>
-          <div class="thickness"><div class="t-label"><span>Espessura relativa</span><span>A mais espessa das quatro</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
-        </article>
+        
 
-        <article class="layer-panel" id="layer-panel-1" hidden>
-          <p class="tag">Camada 02 · Escudo químico e brilho</p>
+        <article class="layer-panel on" id="layer-panel-0">
+          <p class="tag">Camada 01 · Escudo químico e brilho</p>
           <h3>Vitrificação (Mamori)</h3>
-          <p>Vitrificação aplicada sobre o verniz — ou sobre o PPF. Forma uma superfície lisa e hidrofóbica: <strong>a água escorre, a sujeira gruda menos</strong> e o brilho ganha profundidade.</p>
+          <p>Vitrificação aplicada sobre o verniz. Forma uma superfície lisa e hidrofóbica: <strong>a água escorre, a sujeira gruda menos</strong> e o brilho ganha profundidade.</p>
           <p class="chips-label">Protege contra</p>
           <ul class="layer-chips"><li>Água e sujeira</li><li>UV e oxidação</li><li>Manchas químicas leves</li><li>Lavagem difícil</li></ul>
           <div class="layer-limit"><b>O limite dela</b><p>É finíssimo: não absorve impacto de pedra nem risco como o PPF. Brilho, repelência e proteção química são o forte dele.</p></div>
           <div class="thickness"><div class="t-label"><span>Espessura relativa</span><span>A mais fina — quase invisível</span></div><div class="track"><div class="fill" style="width:12%"></div></div></div>
         </article>
 
-        <article class="layer-panel" id="layer-panel-2" hidden>
-          <p class="tag">Camada 03 · Verniz de fábrica</p>
+        <article class="layer-panel" id="layer-panel-1" hidden>
+          <p class="tag">Camada 02 · Verniz de fábrica</p>
           <h3>Verniz — o verniz</h3>
           <p>A camada transparente que sai de fábrica sobre a cor. É ela que dá <strong>brilho e profundidade</strong> e faz a primeira defesa contra sol e intempérie — e é nela que o polimento trabalha.</p>
           <p class="chips-label">Protege contra</p>
@@ -146,12 +140,12 @@
           <div class="thickness"><div class="t-label"><span>Espessura relativa</span><span>Fina e finita</span></div><div class="track"><div class="fill" style="width:42%"></div></div></div>
         </article>
 
-        <article class="layer-panel" id="layer-panel-3" hidden>
-          <p class="tag">Camada 04 · Cor</p>
+        <article class="layer-panel" id="layer-panel-2" hidden>
+          <p class="tag">Camada 03 · Cor</p>
           <h3>Pintura — a base colorida</h3>
-          <p>A camada que dá a cor do carro, sobre primer e chapa. Sozinha, ela é frágil: <strong>quem a defende é o verniz</strong> — e, por cima dele, o PPF e a vitrificação.</p>
+          <p>A camada que dá a cor do carro, sobre primer e chapa. Sozinha, ela é frágil: <strong>quem a defende é o verniz</strong> — e, por cima dele, a vitrificação.</p>
           <p class="chips-label">Quem protege ela</p>
-          <ul class="layer-chips"><li>O verniz</li><li>O vitrificação</li><li>O PPF</li></ul>
+          <ul class="layer-chips"><li>O verniz</li><li>A vitrificação</li></ul>
           <div class="layer-limit"><b>O limite dela</b><p>Se uma pedra ou risco atravessa o verniz e chega aqui, o reparo já é repintura. É por isso que a proteção entra antes.</p></div>
           <div class="thickness"><div class="t-label"><span>Espessura relativa</span><span>Cor, sem defesa própria</span></div><div class="track"><div class="fill" style="width:34%"></div></div></div>
         </article>
@@ -201,7 +195,7 @@
   </div>
 </footer>
 <script src="/assets/precos.js"></script>
-<script>window.__KG_LAYER = 1;</script>
+<script>window.__KG_LAYER = 0;</script>
 <script src="/assets/camadas.js"></script>
 </body>
 </html>
