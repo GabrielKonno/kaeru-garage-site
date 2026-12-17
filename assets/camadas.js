@@ -1,7 +1,17 @@
-/* Componente Camada por camada — logica extraida da home na Fase 5.
-   A pagina define window.__KG_LAYER (0=PPF, 1=Vitrificacao, 2=Verniz,
-   3=Pintura) para abrir com a sua camada selecionada. */
-var auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Componente Camada por camada — PORTE VERBATIM do JS original da home
+   (index.html @ e6b5ed7): variaveis reduced/auto, criterio do modo leve
+   (body.kg-lite), o IIFE de selecao das camadas e o sistema de reveal
+   [data-m] (IntersectionObserver com histerese) que liga o is-on do
+   palco e expande a pilha. Unica adaptacao: a selecao inicial usa
+   window.__KG_LAYER (a pagina abre na sua camada: /ppf = PPF,
+   /vitrificacao = Vitrificacao); na home era select(0). */
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var saveData = !!(navigator.connection && navigator.connection.saveData);
+var auto = !reduced && !saveData;
+var lite = matchMedia("(max-width: 820px)").matches ||
+  (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 600);
+if(lite) document.body.classList.add("kg-lite");
+/* ---------- camadas da pintura: selecionar levanta a camada ---------- */
 (function(){
   var btns = Array.prototype.slice.call(document.querySelectorAll("[data-layer-btn]"));
   var planes = Array.prototype.slice.call(document.querySelectorAll(".layer-plane"));
@@ -61,14 +71,40 @@ var auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(stage && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       visible = entries[0].isIntersecting;
-      /* is-on e o que EXPANDE a pilha (translateZ cheio). Na home quem
-         ligava era o sistema de reveal (data-m); na extracao do componente
-         ninguem ligava, e os planos ficavam colapsados em 32% do passo. */
-      stage.classList.toggle("is-on", visible);
       if(visible){ fxPulse(); startAuto(); } else stopAuto();
     }, {threshold:.25}).observe(stage);
-  } else if(stage){
-    stage.classList.add("is-on");
   }
   select(window.__KG_LAYER || 0);
 })();
+var revealEls = document.querySelectorAll("[data-m]");
+if(reduced || !("IntersectionObserver" in window)){
+  revealEls.forEach(function(el){ el.classList.add("is-on"); });
+} else {
+  /* máscaras/camadas/chips nos dois sentidos: is-on entra ao aparecer
+     (por baixo descendo ou por cima subindo de volta) e sai ao deixar a
+     tela, para o efeito repetir na volta em vez de aparecer cru. O
+     fade/subida em si é o scrub de rolagem mais abaixo. */
+  var heroTitle = document.querySelector(".hero h1"), heroTitleSeen = false;
+  /* histerese: liga ao cruzar 8% de visibilidade, mas só desliga ao sair
+     por completo — sem isso, o vaivém do Lenis em cima do limiar ficava
+     ligando/desligando o is-on e reiniciando máscaras/cascatas no meio
+     da rolagem (o "fantasma" de texto duplicado que o Gabriel gravou) */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var el = e.target;
+      if(e.intersectionRatio >= .08){
+        if(el === heroTitle && !heroTitleSeen){
+          heroTitleSeen = true;
+          setTimeout(function(){ el.classList.add("is-on"); }, 900);
+        } else el.classList.add("is-on");
+      } else if(!e.isIntersecting) el.classList.remove("is-on");
+    });
+  }, {threshold:[0,.08], rootMargin:"0px 0px -8% 0px"});
+  revealEls.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){
+    revealEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < innerHeight && r.bottom > 0) el.classList.add("is-on");
+    });
+  }, 3000);
+}

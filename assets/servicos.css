@@ -13,7 +13,8 @@
   --washi:#F4EFE6; --sumi:#141414; --sumi-soft:#1E1D1B; --sumi-inset:#0D0D0C;
   --tora:#7E1A1A; --tora-bright:#C0402F; --stone:#A89F92; --stone-ink:#6E6458;
   --rule:rgba(244,239,230,.16); --rule-strong:rgba(244,239,230,.42);
-  --ease:cubic-bezier(.22,.61,.21,1); --shell:min(1240px,100% - 40px);
+  --ease:cubic-bezier(.22,.61,.21,1); --ease-mech:cubic-bezier(.75,0,.15,1);
+  --dur-2:240ms; --dur-3:420ms; --shell:min(1240px,100% - 40px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
