@@ -61,8 +61,14 @@ var auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(stage && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       visible = entries[0].isIntersecting;
+      /* is-on e o que EXPANDE a pilha (translateZ cheio). Na home quem
+         ligava era o sistema de reveal (data-m); na extracao do componente
+         ninguem ligava, e os planos ficavam colapsados em 32% do passo. */
+      stage.classList.toggle("is-on", visible);
       if(visible){ fxPulse(); startAuto(); } else stopAuto();
     }, {threshold:.25}).observe(stage);
+  } else if(stage){
+    stage.classList.add("is-on");
   }
   select(window.__KG_LAYER || 0);
 })();

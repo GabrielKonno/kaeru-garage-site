@@ -1,5 +1,8 @@
 /* Componente Camada por camada — regras extraidas da home na Fase 5.
    Usado em /ppf e /vitrificacao. */
+/* variaveis do componente (na home viviam no :root; o servicos.css nao as
+   define, e sem elas as transicoes dos planos/botoes ficavam invalidas) */
+.layers-grid{--ease-mech:cubic-bezier(.75,0,.15,1);--dur-2:240ms}
 .layer-panel .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
 /* camadas da pintura: pilha explodida selecionável */
 .layers-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
@@ -19,16 +22,28 @@
 .layer-plane .lp-label{position:absolute;left:14px;top:12px;z-index:2;background:var(--sumi);border:1px solid rgba(244,239,230,.75);padding:9px 12px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;color:var(--washi)}
 .layer-plane .lp-label b{display:block;font-size:14px;font-weight:500;letter-spacing:.14em;line-height:1.25}
 .layer-plane .lp-label small{display:block;margin-top:3px;font-size:10px;letter-spacing:.14em;color:#D8D0C2}
-.layer-plane[data-layer="1"] .lp-label{top:44%}
-.layer-plane[data-layer="2"] .lp-label{top:68%}
-.layer-plane[data-layer="3"] .lp-label{top:auto;bottom:12px}
+/* posicao na pilha: pela ORDEM no DOM (1 = camada de cima). O data-layer
+   guarda so a identidade visual de cada material; assim cada pagina monta
+   a sua pilha (ex.: /vitrificacao sem PPF, /ppf com vitrificacao no topo). */
+.layers-stack .layer-plane:nth-child(1){--z:300px;z-index:4}
+.layers-stack .layer-plane:nth-child(2){--z:200px;z-index:3}
+.layers-stack .layer-plane:nth-child(3){--z:100px;z-index:2}
+.layers-stack .layer-plane:nth-child(4){--z:2px;z-index:1}
+.layers-stack[data-count="3"] .layer-plane:nth-child(1){--z:200px}
+.layers-stack[data-count="3"] .layer-plane:nth-child(2){--z:100px}
+.layers-stack[data-count="3"] .layer-plane:nth-child(3){--z:2px}
+.layers-stack .layer-plane:nth-child(1) .lp-label{top:38%}
+.layers-stack .layer-plane:nth-child(2) .lp-label{top:44%}
+.layers-stack .layer-plane:nth-child(3) .lp-label{top:68%}
+.layers-stack .layer-plane:nth-child(4) .lp-label{top:auto;bottom:12px}
+.layers-stack[data-count="3"] .layer-plane:nth-child(3) .lp-label{top:auto;bottom:12px}
 .layer-plane.sel .lp-label{background:var(--tora);border-color:var(--washi)}
 .layer-plane.sel .lp-label small{color:var(--washi)}
 .layer-plane .lp-edge{position:absolute;left:0;right:0;bottom:0;height:var(--edge,8px);background:rgba(13,13,12,.72);border-top:2px solid rgba(244,239,230,.8)}
-.layer-plane[data-layer="0"]{--z:300px;z-index:4;--edge:16px;background-color:rgba(244,239,230,.34);background-image:repeating-linear-gradient(45deg,transparent 0 9px,rgba(244,239,230,.34) 9px 11px)}
-.layer-plane[data-layer="1"]{--z:200px;z-index:3;--edge:6px;background-color:rgba(168,159,146,.55);background-image:radial-gradient(circle,rgba(244,239,230,.95) 2px,transparent 2.4px);background-size:20px 20px}
-.layer-plane[data-layer="2"]{--z:100px;z-index:2;--edge:11px;background:linear-gradient(115deg,rgba(244,239,230,.68),rgba(244,239,230,.26) 46%,rgba(244,239,230,.5))}
-.layer-plane[data-layer="3"]{--z:2px;z-index:1;--edge:10px;background:linear-gradient(115deg,#B02A24,#8E201D 55%,#671414)}
+.layer-plane[data-layer="0"]{--edge:16px;background-color:rgba(244,239,230,.34);background-image:repeating-linear-gradient(45deg,transparent 0 9px,rgba(244,239,230,.34) 9px 11px)}
+.layer-plane[data-layer="1"]{--edge:6px;background-color:rgba(168,159,146,.55);background-image:radial-gradient(circle,rgba(244,239,230,.95) 2px,transparent 2.4px);background-size:20px 20px}
+.layer-plane[data-layer="2"]{--edge:11px;background:linear-gradient(115deg,rgba(244,239,230,.68),rgba(244,239,230,.26) 46%,rgba(244,239,230,.5))}
+.layer-plane[data-layer="3"]{--edge:10px;background:linear-gradient(115deg,#B02A24,#8E201D 55%,#671414)}
 .layer-plane[data-layer="3"].sel{border-color:var(--washi)}
 .layers-note{margin-top:18px;color:var(--stone);max-width:52ch}
 .layers-note strong{color:var(--washi)}
@@ -63,9 +78,11 @@
 @media(max-width:560px){
 .layers-stage{min-height:540px}
 .layer-plane{width:76%}
-.layer-plane[data-layer="0"]{--z:252px}
-.layer-plane[data-layer="1"]{--z:168px}
-.layer-plane[data-layer="2"]{--z:84px}
+.layers-stack .layer-plane:nth-child(1){--z:252px}
+.layers-stack .layer-plane:nth-child(2){--z:168px}
+.layers-stack .layer-plane:nth-child(3){--z:84px}
+.layers-stack[data-count="3"] .layer-plane:nth-child(1){--z:168px}
+.layers-stack[data-count="3"] .layer-plane:nth-child(2){--z:84px}
 .layer-plane.sel{--lift:40px}
 .layer-plane .lp-label{left:9px;top:8px;padding:7px 9px}
 .layer-plane .lp-label b{font-size:11px}
@@ -86,7 +103,11 @@
 .layer-btn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--tora-bright)}
 /* camadas: pilha um pouco mais baixa dentro do quadro */
 .layer-plane{top:64%;width:min(68%,460px)}
-.layer-plane[data-layer="0"] .lp-label{top:38%}
+/* barra de espessura dos paineis (estilos que ficaram na home na extracao) */
+.thickness{margin-top:22px}
+.thickness .t-label{display:flex;justify-content:space-between;gap:16px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:8px}
+.thickness .track{height:6px;background:rgba(244,239,230,.14)}
+.thickness .fill{height:100%;background:var(--tora-bright)}
 @media(max-width:560px){
 .layer-plane{top:61%;width:72%}
 }
