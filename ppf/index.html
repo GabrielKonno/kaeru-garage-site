@@ -79,23 +79,23 @@
       <img src="/assets/reel-haval.webp" alt="Haval H6 com PPF e vitrificação na Kaeru Garage" width="540" height="960" loading="lazy">
       <figcaption>Haval H6 · PPF e vitrificação</figcaption>
     </figure>
-    <div class="blk">
+    <div class="blk" id="camadas">
       <h2>Camada por camada</h2>
 <div class="layers-grid">
       <div>
-        <div class="layers-stage" id="layersStage" data-camada aria-hidden="true">
+        <div class="layers-stage" id="layersStage" data-m aria-hidden="true">
           <span class="layers-axis top">↑ Fora · pedra, sol, chuva</span>
           <div class="layers-stack">
-            <div class="layer-plane" data-layer="1"><span class="lp-label"><b>01 · Vitrificação</b><small>Opcional · sobre o PPF</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane sel" data-layer="0"><span class="lp-label"><b>02 · PPF</b><small>Barreira física</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane" data-layer="2"><span class="lp-label"><b>03 · Verniz</b><small>Verniz de fábrica</small></span><span class="lp-edge"></span></div>
-            <div class="layer-plane" data-layer="3"><span class="lp-label"><b>04 · Pintura</b><small>A cor protegida</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane" data-layer="0" data-mat="vit"><span class="lp-label"><b>01 · Vitrificação</b><small>Opcional · sobre o PPF</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane sel" data-layer="1" data-mat="ppf"><span class="lp-label"><b>02 · PPF</b><small>Barreira física</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane" data-layer="2" data-mat="verniz"><span class="lp-label"><b>03 · Verniz</b><small>Verniz de fábrica</small></span><span class="lp-edge"></span></div>
+            <div class="layer-plane" data-layer="3" data-mat="pintura"><span class="lp-label"><b>04 · Pintura</b><small>A cor protegida</small></span><span class="lp-edge"></span></div>
           </div>
           <span class="layers-axis bottom">↓ Dentro · carroceria</span>
         </div>
-        <p class="layers-note" data-camada><strong>PPF e vitrificação não são rivais:</strong> a vitrificação pode ir sobre o PPF, somando proteção contra impacto com brilho e lavagem fácil. Na avaliação, a gente indica a combinação para o seu uso.</p>
+        <p class="layers-note" data-m><strong>PPF e vitrificação não são rivais:</strong> a vitrificação pode ir sobre o PPF, somando proteção contra impacto com brilho e lavagem fácil. Na avaliação, a gente indica a combinação para o seu uso.</p>
       </div>
-      <div data-camada style="--i:1">
+      <div data-m style="--i:1">
         <div class="layer-selectors" data-stagger role="group" aria-label="Selecionar camada">
           <button type="button" class="layer-btn" data-layer-btn="0" style="--i:0" aria-pressed="false" aria-controls="layer-panel-0"><span class="ln">01</span><span class="lname">Vitrificação</span><span class="lrole">Brilho e química</span></button>
           <button type="button" class="layer-btn" data-layer-btn="1" style="--i:1" aria-pressed="true" aria-controls="layer-panel-1"><span class="ln">02</span><span class="lname">PPF</span><span class="lrole">Barreira física</span></button>
