@@ -1,1 +1,47 @@
-{"cleanUrls":true,"headers":[{"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}],"source":"/assets/(.*)"}],"trailingSlash":false}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ppf/",
+      "destination": "/ppf",
+      "permanent": true
+    },
+    {
+      "source": "/vitrificacao/",
+      "destination": "/vitrificacao",
+      "permanent": true
+    },
+    {
+      "source": "/polimento/",
+      "destination": "/polimento",
+      "permanent": true
+    },
+    {
+      "source": "/limpeza/",
+      "destination": "/limpeza",
+      "permanent": true
+    },
+    {
+      "source": "/interior/",
+      "destination": "/interior",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/",
+      "destination": "/servicos",
+      "permanent": true
+    }
+  ]
+}
